@@ -1,0 +1,77 @@
+// Prepared for a future PostgreSQL catalog.
+// The storefront currently reads src/lib/products.ts.
+// Do not point the UI at Prisma until DATABASE_URL is set and migrations have run.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id             String    @id
+  name           String
+  slug           String    @unique
+  description    String
+  category       String
+  jewelleryType  String
+  colour         String
+  material       String?
+  occasion       String[]
+  price          Int
+  compareAtPrice Int?
+  images         String[]
+  stock          Int
+  sku            String    @unique
+  featured       Boolean   @default(false)
+  isNew          Boolean   @default(false)
+  isBestSeller   Boolean   @default(false)
+  published      Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  bestSellerRank Int?
+  variants       Variant[]
+}
+
+model Variant {
+  id        String  @id
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  label     String
+  group     String
+  available Boolean @default(true)
+}
+
+model Customer {
+  id      String  @id @default(cuid())
+  name    String
+  email   String
+  phone   String
+  orders  Order[]
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  customerId    String?
+  customer      Customer?   @relation(fields: [customerId], references: [id])
+  status        String
+  paymentMethod String
+  subtotal      Int
+  discount      Int
+  shipping      Int
+  total         Int
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId String
+  name      String
+  quantity  Int
+  unitPrice Int
+}

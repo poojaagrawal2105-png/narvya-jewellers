@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-narvya: #003b2b;
+  --color-narvya-deep: #002218;
+  --color-forest: #064c38;
+  --color-gold: #d8b477;
+  --color-gold-soft: #e8d3ae;
+  --color-gold-deep: #8d6a3a;
+  --color-ivory: #f8f4eb;
+  --color-paper: #fffdf9;
+  --color-ink: #1b1916;
+  --color-muted: #6f695f;
+  --color-line: #e6dfd2;
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #d8b477;
+  color: #003b2b;
+}
+
+:focus-visible {
+  outline: 2px solid #d8b477;
+  outline-offset: 3px;
+}
+
+@keyframes narvya-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade {
+  animation: narvya-fade 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .can-zoom:hover img {
+    transform: scale(1.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade,
+  .can-zoom:hover img {
+    animation: none;
+    transform: none;
+  }
+}
