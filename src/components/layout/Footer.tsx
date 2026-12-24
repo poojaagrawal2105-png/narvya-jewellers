@@ -17,6 +17,7 @@ const about = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Account", href: "/account" },
+  { label: "Staff", href: "/back" },
 ];
 
 export function Footer() {
@@ -117,11 +118,18 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
 }
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const className = "text-sm text-ivory/80 hover:text-gold";
   return (
     <li>
-      <Link href={href} className="text-sm text-ivory/80 hover:text-gold">
-        {children}
-      </Link>
+      {href === "/back" ? (
+        <a href={href} className={className}>
+          {children}
+        </a>
+      ) : (
+        <Link href={href} className={className}>
+          {children}
+        </Link>
+      )}
     </li>
   );
 }
