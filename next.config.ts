@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const staffOrigin = (
   process.env.STAFF_ORIGIN ||
   (process.env.NODE_ENV === "production"
-    ? "https://examples-tourism-defence-reflects.trycloudflare.com"
+    ? "https://cartridges-harper-scholarships-strength.trycloudflare.com"
     : "http://127.0.0.1:3100")
 ).replace(/\/$/, "");
 
