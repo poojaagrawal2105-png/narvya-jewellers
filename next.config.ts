@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     if (!staffOrigin) return [];
     return {
       beforeFiles: [
+        { source: "/back/busy-agent/:path*", destination: `${staffOrigin}/busy-agent/:path*` },
         { source: "/back", destination: `${staffOrigin}/back` },
         { source: "/back/:path*", destination: `${staffOrigin}/back/:path*` },
       ],
